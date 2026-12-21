@@ -122,6 +122,14 @@ async def run(rpc: RpcClient, blocks: int, workdir: str, rpc_for_verify: RpcClie
         if not ok_tpl:
             st = rt.manager.status()
             detail = f"last_error={st.get('last_error')} not_ready={st.get('not_ready_reason')}"
+            try:   # Kettenzustand zur Diagnose (Blockzeit gegen die Uhr, Peers)
+                import time as _t
+                ci = rpc.call("getblockchaininfo")
+                tip = rpc.call("getblockheader", [ci["bestblockhash"]])
+                detail += (f" | blocks={ci.get('blocks')} headers={ci.get('headers')} tip_time={tip.get('time')} now={int(_t.time())}"
+                           f" mediantime={ci.get('mediantime')} peers={rpc.call('getconnectioncount')} chainwork={ci.get('chainwork')}")
+            except Exception as exc:                                  # noqa: BLE001
+                detail += f" | Kettenzustand nicht lesbar: {str(exc)[:200]}"
             try:   # Rohantwort der Node zur Diagnose (nur Feldnamen und kurze Werte, keine Zugangsdaten)
                 raw = rpc.call("getblocktemplate", [{}])
                 detail += " | Node-Antwort: " + json.dumps({k: (v if not isinstance(v, (list, dict)) else f"<{type(v).__name__} {len(v)}>")

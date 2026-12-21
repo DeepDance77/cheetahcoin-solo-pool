@@ -47,9 +47,9 @@ jobs:
       - name: Zwei verbundene Regtest-Nodes starten
         run: |
           docker run -d --name n1 --network host --entrypoint sh cheetahcoin-node:ci -c \
-            'mkdir -p /tmp/d1 && exec cheetahcoind -regtest -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 -port=19002 -listen=1'
+            'mkdir -p /tmp/d1 && exec cheetahcoind -regtest -printtoconsole -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 -port=19002 -listen=1'
           docker run -d --name n2 --network host --entrypoint sh cheetahcoin-node:ci -c \
-            'mkdir -p /tmp/d2 && exec cheetahcoind -regtest -datadir=/tmp/d2 -rpcuser=u -rpcpassword=p -rpcport=19005 -port=19004 -listen=1 -connect=127.0.0.1:19002'
+            'mkdir -p /tmp/d2 && exec cheetahcoind -regtest -printtoconsole -datadir=/tmp/d2 -rpcuser=u -rpcpassword=p -rpcport=19005 -port=19004 -listen=1 -connect=127.0.0.1:19002'
           sleep 10
           docker exec n1 cheetahcoin-cli -regtest -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 getconnectioncount
       - name: Pool-Tests (Python)
