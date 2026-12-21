@@ -16,13 +16,18 @@ RUN set -eux; \
     test -n "${CHTA_REPO}" && test -n "${CHTA_COMMIT}"; \
     apt-get update; \
     apt-get install -y --no-install-recommends ca-certificates git build-essential libtool autotools-dev automake pkg-config \
-      bsdmainutils python3 libssl-dev libevent-dev libboost-system-dev libboost-filesystem-dev libboost-chrono-dev \
+      bsdmainutils patch python3 libssl-dev libevent-dev libboost-system-dev libboost-filesystem-dev libboost-chrono-dev \
       libboost-program-options-dev libboost-test-dev libboost-thread-dev; \
     rm -rf /var/lib/apt/lists/*
 RUN set -eux; \
     mkdir /src; cd /src; git init -q; git remote add origin "${CHTA_REPO}"; \
     git fetch -q --depth 1 origin "${CHTA_COMMIT}"; git checkout -q FETCH_HEAD; \
     test "$(git rev-parse HEAD)" = "${CHTA_COMMIT}"
+# Einziger Eingriff in den Quellcode: an sechs Vergleichsfunktionen (miner.h, txmempool.h) wird das Wort `const` ergaenzt. Ohne das kompiliert
+# der alte Code mit der Boost-multi_index-Bibliothek dieser Debian-Version nicht (Fehler in miner.cpp, im ersten CI-Lauf gemessen).
+# Keine Verhaltensaenderung (nach unserer Kenntnis ist das dieselbe Korrektur, die Bitcoin Core spaeter selbst gemacht hat; nicht nachgeprueft). Die Datei steht im Repository (const-comparators.patch).
+COPY const-comparators.patch /tmp/const-comparators.patch
+RUN set -eux; cd /src; patch -p1 < /tmp/const-comparators.patch; git diff --stat
 # Ohne Wallet, GUI, Tests, Benchmarks, UPnP und ZMQ: nur Daemon und CLI. -g0 spart Speicher und Platz.
 RUN set -eux; cd /src; \
     ./autogen.sh; \
