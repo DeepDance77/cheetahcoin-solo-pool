@@ -27,7 +27,7 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for p in ("common", "backend", "stratum"):
+for p in ("common", "backend", "stratum", "tests"):
     sys.path.insert(0, os.path.join(ROOT, p))
 
 from app.db import Database                                   # noqa: E402
