@@ -19,6 +19,7 @@ verloren, im Regtest ohne Bedeutung). Nie gegen Mainnet starten: das Skript bric
 import argparse
 import asyncio
 from decimal import Decimal
+import json
 import logging
 import os
 import struct
@@ -106,7 +107,18 @@ async def run(rpc: RpcClient, blocks: int, workdir: str, rpc_for_verify: RpcClie
             if rt.manager.current is not None:
                 break
             await asyncio.sleep(0.1)
-        if not rep.add(rt.manager.current is not None, "Pool hat eine gueltige Blockvorlage von der echten Node"):
+        ok_tpl = rt.manager.current is not None
+        detail = ""
+        if not ok_tpl:
+            st = rt.manager.status()
+            detail = f"last_error={st.get('last_error')} not_ready={st.get('not_ready_reason')}"
+            try:   # Rohantwort der Node zur Diagnose (nur Feldnamen und kurze Werte, keine Zugangsdaten)
+                raw = rpc.call("getblocktemplate", [{}])
+                detail += " | Node-Antwort: " + json.dumps({k: (v if not isinstance(v, (list, dict)) else f"<{type(v).__name__} {len(v)}>")
+                                                           for k, v in raw.items()})[:900]
+            except Exception as exc:                                  # noqa: BLE001
+                detail += f" | getblocktemplate-Fehler: {str(exc)[:300]}"
+        if not rep.add(ok_tpl, "Pool hat eine gueltige Blockvorlage von der echten Node", detail):
             return rep
         port, user = rt.server.port, f"{addr}.e2e"
         rep.add(not rt.manager.current.required_outputs, "Vorlage nennt keine Pflichtausgaben")

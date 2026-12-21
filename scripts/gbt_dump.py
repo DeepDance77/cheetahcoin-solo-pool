@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Zeigt die ECHTE getblocktemplate-Antwort der laufenden Cheetahcoin-Core und prueft, ob der Pool sie versteht.
 
-Warum: Der Pool wurde an einer echten Cheetahcoin Core-Regtest-Node geprueft, aber noch nie gegen eine Mainnet-Node
-gestartet. Dieses Skript ist der erste Test. Es aendert nichts, reicht nichts ein und gibt keine Zugangsdaten aus.
+Warum: Der Pool wurde noch nie gegen eine echte Cheetahcoin-Node im Mainnet gestartet; die Vorlagenform stammt aus dem
+Quellcode. Dieses Skript ist der erste Test. Es aendert nichts, reicht nichts ein und gibt keine Zugangsdaten aus.
 
 Benutzung im Pool-Container (ohne Datei):
     docker exec -i <web-container> python - < scripts/gbt_dump.py
