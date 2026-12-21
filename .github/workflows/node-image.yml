@@ -45,10 +45,10 @@ jobs:
           docker run -d --name chtafull -e CHTA_NETWORK=main -e PEER_KICK=0 cheetahcoin-node:ci
           sleep 40
           docker ps --filter name=chtafull --format '{{.Names}} {{.Status}}'
-          docker logs chtafull 2>&1 | tail -15
+          docker logs chtafull 2>&1 | grep -v UpdateTip | tail -40; docker logs chtafull 2>&1 | grep -c UpdateTip || true
           test "$(docker inspect -f '{{.State.Running}}' chtafull)" = "true"
           docker exec chtafull /usr/local/bin/healthcheck.sh
-          docker exec chtafull sh -c 'u=$(sed -n "s/^RPC_USER=//p" /secrets/node-rpc.env); p=$(sed -n "s/^RPC_PASSWORD=//p" /secrets/node-rpc.env); printf "%s\n" "$p" | cheetahcoin-cli -rpcport=8536 -rpcuser="$u" -stdinrpcpass getblockchaininfo | head -5'
+          docker exec chtafull cheetahcoin-cli -datadir=/data -rpcport=8536 getblockchaininfo | head -8
           docker rm -f chtafull
       - name: Mainnet offline (Genesis, Ports, Adress-Pruefung gegen den Pool)
         run: |
@@ -58,7 +58,8 @@ jobs:
           docker ps -a --filter name=chtamain --format '{{.Names}} {{.Status}}'
           docker logs chtamain 2>&1 | tail -30 || true
           docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockchaininfo | head -12
-          docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockhash 0
+          test "$(docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockhash 0)" = "${{ env.CHTA_GENESIS_MAIN }}"
+          echo "Genesis-Hash stimmt mit dem Quellcode ueberein"
           docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getnetworkinfo | head -8
           if [ "${{ matrix.arch }}" = "amd64" ]; then
             python3 scripts/node_address_check.py --rpc-url http://127.0.0.1:19021/ --rpc-user u --rpc-password p

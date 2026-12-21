@@ -127,17 +127,14 @@ class EntrypointTest(unittest.TestCase):
 
 
 class HealthcheckTest(unittest.TestCase):
-    def check(self, cli_body):
+    def check(self, cli_body, extra_env=None):
         with tempfile.TemporaryDirectory() as d:
-            sec = os.path.join(d, "s")
-            os.makedirs(sec)
-            with open(os.path.join(sec, "node-rpc.env"), "w") as fh:
-                fh.write("RPC_USER=chtapool\nRPC_PASSWORD=pw\nRPC_PORT=8536\n")
             cli = os.path.join(d, "fakecli")
             with open(cli, "w") as fh:
                 fh.write("#!/bin/sh\n" + cli_body)
             os.chmod(cli, 0o755)
-            env = {"PATH": os.environ["PATH"], "SECRETS_DIR": sec, "CHTA_CLI": cli}
+            env = {"PATH": os.environ["PATH"], "DATA_DIR": os.path.join(d, "data"), "CHTA_CLI": cli}
+            env.update(extra_env or {})
             return subprocess.run(["sh", HEALTH], env=env, capture_output=True).returncode
 
     def test_ok(self):
@@ -149,13 +146,16 @@ class HealthcheckTest(unittest.TestCase):
     def test_other_error_is_unhealthy(self):
         self.assertEqual(self.check('echo "error: Could not connect to the server"; exit 1\n'), 1)
 
-    def test_missing_credentials_is_unhealthy(self):
-        env = {"PATH": os.environ["PATH"], "SECRETS_DIR": "/nonexistent"}
-        self.assertEqual(subprocess.run(["sh", HEALTH], env=env).returncode, 1)
+    def test_uses_datadir_cookie_and_no_password(self):
+        """Der Aufruf bekommt Datenordner und Port, aber nie ein Passwort oder einen Benutzer (Cookie-Anmeldung)."""
+        body = ('case "$*" in *-rpcpassword*|*-rpcuser*|*stdin*) echo LEAK; exit 1;; esac\n'
+                'case "$*" in *-datadir=*) ;; *) exit 1;; esac\n'
+                'case "$*" in *-rpcport=8536*) ;; *) exit 1;; esac\n'
+                'case "$*" in *getblockchaininfo*) exit 0;; esac\nexit 1\n')
+        self.assertEqual(self.check(body), 0)
 
-    def test_password_is_passed_via_stdin_not_argv(self):
-        marker = "#!/bin/sh\ncase \"$*\" in *pw*) echo LEAK; exit 1;; esac\nread l; [ \"$l\" = pw ] || exit 1\nexit 0\n"
-        self.assertEqual(self.check(marker.split("\n", 1)[1]), 0)
+    def test_network_flag(self):
+        self.assertEqual(self.check('case "$*" in *-regtest*) exit 0;; esac\nexit 1\n', {"CHTA_NETWORK": "regtest"}), 0)
 
 
 if __name__ == "__main__":

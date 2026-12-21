@@ -52,7 +52,7 @@ STATS="$(docker stats --no-stream --format '{{.Name}}: RAM {{.MemUsage}}, CPU {{
 [ -n "$STATS" ] && say "$STATS" | sed 's/^/INFO    /'
 
 # --- Node (ueber die Docker-Schnittstelle, ohne Passwort im Bericht)
-INFO="$(dc exec -T node sh -c 'u=$(sed -n "s/^RPC_USER=//p" /secrets/node-rpc.env); p=$(sed -n "s/^RPC_PASSWORD=//p" /secrets/node-rpc.env); printf "%s\n" "$p" | cheetahcoin-cli -rpcconnect=127.0.0.1 -rpcport=8536 -rpcuser="$u" -stdinrpcpass getblockchaininfo' 2>&1)"
+INFO="$(dc exec -T node sh -c 'cheetahcoin-cli -datadir=/data -rpcconnect=127.0.0.1 -rpcport=8536 getblockchaininfo' 2>&1)"
 if printf '%s' "$INFO" | grep -q '"blocks"'; then
   BLK="$(printf '%s' "$INFO" | sed -n 's/.*"blocks": *\([0-9]*\).*/\1/p' | head -n 1)"
   HDR="$(printf '%s' "$INFO" | sed -n 's/.*"headers": *\([0-9]*\).*/\1/p' | head -n 1)"
