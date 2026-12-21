@@ -73,8 +73,11 @@ def verify_block(rpc: RpcClient, rec: dict, script_hex: str, expected_height: in
     rep.add(int(info.get("time", -1)) == ntime, f"Block {h[:16]}…: Zeit stimmt")
     rep.add(int(info.get("confirmations", 0)) >= 1, f"Block {h[:16]}…: in der Hauptkette", f"Bestaetigungen: {info.get('confirmations')}")
     try:
-        blk = rpc.call("getblock", [h, 2])
-        cb = blk["tx"][0]
+        # Diese Node-Version kennt nur getblock <hash> true/false (kein Verbosity 2): Rohblock holen und mit dem unabhaengigen Decoder lesen.
+        from block_decoder import decode_block
+        raw = bytes.fromhex(rpc.call("getblock", [h, False]))
+        cb = decode_block(raw)["vtx"][0]
+        cb = {"vout": [{"value": Decimal(o["value"]) / 100_000_000, "scriptPubKey": {"hex": o["script"].hex()}} for o in cb["vout"]]}
         out0 = cb["vout"][0]["scriptPubKey"]["hex"]
         rep.add(out0 == script_hex, f"Block {h[:16]}…: Coinbase zahlt an die konfigurierte Adresse", f"Ausgabe 0: {out0[:50]}")
         paid = {}
@@ -223,8 +226,8 @@ def selftest(blocks: int) -> int:
         def getblock(p):
             for raw in chain:
                 if dsha(raw[:80])[::-1].hex() == p[0]:
-                    b = decode_block(raw)
-                    return {"tx": [{"vout": [{"value": o["value"] / 100_000_000, "scriptPubKey": {"hex": o["script"].hex()}} for o in b["vtx"][0]["vout"]]}]}
+                    assert p[1] is False   # wie die echte Node: nur Rohblock als Hex
+                    return raw.hex()
             from fake_node import FakeRpcError
             raise FakeRpcError(-5, "Block not found")
         fake.handlers["getblock"] = getblock
