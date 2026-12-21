@@ -7,6 +7,8 @@
 FROM debian:buster-slim AS build
 ARG CHTA_REPO
 ARG CHTA_COMMIT
+# NUR fuer den Regtest-Test im CI (CHTA_REGTEST_EASY=1): leichtere Regtest-Genesis, siehe unten. Im Produktions-Image immer 0.
+ARG CHTA_REGTEST_EASY=0
 # Debian 10 ist am Ende der Laufzeit (auch LTS): Die Paketquellen liegen nur noch im Archiv. Die Signaturen werden weiter geprueft,
 # nur die Ablaufpruefung der Release-Datei ist aus (das Archiv wird nicht mehr neu signiert).
 RUN set -eux; \
@@ -28,6 +30,11 @@ RUN set -eux; \
 # Keine Verhaltensaenderung (nach unserer Kenntnis ist das dieselbe Korrektur, die Bitcoin Core spaeter selbst gemacht hat; nicht nachgeprueft). Die Datei steht im Repository (const-comparators.patch).
 COPY const-comparators.patch /tmp/const-comparators.patch
 RUN set -eux; cd /src; patch -p1 < /tmp/const-comparators.patch; git diff --stat
+# Nur Test-Image (CHTA_REGTEST_EASY=1): Das Regtest von Cheetahcoin startet mit Schwierigkeit 1 (Genesis nBits 0x1d00ffff, bis Hoehe 20 bleibt sie so);
+# `generatetoaddress` schafft das auf einem CPU nicht in sinnvoller Zeit (im CI gemessen). Der Patch aendert NUR die Regtest-Genesis
+# (nBits 0x207fffff, Nonce 0, passender Hash). Mainnet, Testnet und der gesamte Konsens-Code bleiben unveraendert.
+COPY regtest-easy-genesis.patch /tmp/regtest-easy-genesis.patch
+RUN set -eux; cd /src; if [ "${CHTA_REGTEST_EASY}" = "1" ]; then patch -p1 < /tmp/regtest-easy-genesis.patch; echo "REGTEST-EASY aktiv"; fi
 # Ohne Wallet, GUI, Tests, Benchmarks, UPnP und ZMQ: nur Daemon und CLI. -g0 spart Speicher und Platz.
 RUN set -eux; cd /src; \
     ./autogen.sh; \

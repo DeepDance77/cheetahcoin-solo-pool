@@ -1,0 +1,14 @@
+--- a/src/chainparams.cpp	2026-12-21 23:40:41.623403447 +0100
++++ b/src/chainparams.cpp	2026-12-21 23:40:41.628241146 +0100
+@@ -275,9 +275,9 @@
+         nDefaultPort = 18539;
+         nPruneAfterHeight = 1000;
+ 
+-        genesis = CreateGenesisBlock(1605899705, 2509547857, 0x1d00ffff, 1, 10000 * COIN);
++        genesis = CreateGenesisBlock(1605899705, 0, 0x207fffff, 1, 10000 * COIN);
+         consensus.hashGenesisBlock = genesis.GetHash();
+-        assert(consensus.hashGenesisBlock == uint256S("0x0000000053b9649341c2628edb2516993a9dd54ac5ffeb7a68ef6552d6b6ac7b"));
++        assert(consensus.hashGenesisBlock == uint256S("0x5ce6cecaeb5ad46cb8238ea3a2146a8187ee7bc5cd7714393a0d8361d8d4fb3d"));
+         assert(genesis.hashMerkleRoot == uint256S("0x2886b81c1844a342c3c17baf1abc809f37d7b41e375cdfef294be6812f713f04"));
+ 
+         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.

@@ -31,8 +31,9 @@ jobs:
           build-args: |
             CHTA_REPO=${{ env.CHTA_REPO }}
             CHTA_COMMIT=${{ env.CHTA_COMMIT }}
-          cache-from: type=gha,scope=node-amd64
-          cache-to: type=gha,scope=node-amd64,mode=max
+            CHTA_REGTEST_EASY=1
+          cache-from: type=gha,scope=node-amd64-regtest
+          cache-to: type=gha,scope=node-amd64-regtest,mode=max
       - name: Node-Version
         run: docker run --rm --entrypoint cheetahcoind cheetahcoin-node:ci --version | head -3
       - name: Adress-Pruefung des Pools gegen die echte Node (Mainnet offline)
