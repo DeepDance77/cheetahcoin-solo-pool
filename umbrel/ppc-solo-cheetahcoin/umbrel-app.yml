@@ -26,7 +26,7 @@ description: >-
     - The pool hands out work only after the node is synchronized and a payout address is set.
     - Open the dashboard through the device IP address so the dashboard shows the right miner address.
     - The dashboard has no password. Only use it inside your home network and never expose its port to the internet.
-    - Status: new software. Block finding was verified against a simulated node only; the node image has not been built and tested on a real node, mainnet, Docker or the Raspberry Pi yet. This is documented in the repository. Check the release notes before you rely on it.
+    - Status: new software. The node builds and starts in CI (amd64 and arm64) and the pool found blocks that a real Cheetahcoin Core regtest node accepted; mainnet, the Raspberry Pi and Umbrel have not been tested yet. This is documented in the repository. Check the release notes before you rely on it.
 developer: Cheetahcoin Solo Pool contributors
 website: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool
 repo: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool
