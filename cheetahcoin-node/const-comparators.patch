@@ -1,5 +1,5 @@
 --- a/src/miner.h	2026-12-21 23:16:22.907059488 +0100
-+++ b/src/miner.h	2026-12-21 23:16:26.091615682 +0100
++++ b/src/miner.h	2026-12-21 23:19:00.930574223 +0100
 @@ -81,7 +81,7 @@
  // except operating on CTxMemPoolModifiedEntry.
  // TODO: refactor to avoid duplication of this logic.
@@ -19,7 +19,7 @@
          if (a->GetCountWithAncestors() != b->GetCountWithAncestors())
              return a->GetCountWithAncestors() < b->GetCountWithAncestors();
 --- a/src/txmempool.h	2026-12-21 23:16:22.907087103 +0100
-+++ b/src/txmempool.h	2026-12-21 23:16:26.093279879 +0100
++++ b/src/txmempool.h	2026-12-21 23:19:00.932239773 +0100
 @@ -224,7 +224,7 @@
  class CompareTxMemPoolEntryByDescendantScore
  {
@@ -29,6 +29,15 @@
      {
          bool fUseADescendants = UseDescendantScore(a);
          bool fUseBDescendants = UseDescendantScore(b);
+@@ -246,7 +246,7 @@
+     }
+ 
+     // Calculate which score to use for an entry (avoiding division).
+-    bool UseDescendantScore(const CTxMemPoolEntry &a)
++    bool UseDescendantScore(const CTxMemPoolEntry &a) const
+     {
+         double f1 = (double)a.GetModifiedFee() * a.GetSizeWithDescendants();
+         double f2 = (double)a.GetModFeesWithDescendants() * a.GetTxSize();
 @@ -261,7 +261,7 @@
  class CompareTxMemPoolEntryByScore
  {

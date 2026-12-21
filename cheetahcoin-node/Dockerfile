@@ -23,7 +23,7 @@ RUN set -eux; \
     mkdir /src; cd /src; git init -q; git remote add origin "${CHTA_REPO}"; \
     git fetch -q --depth 1 origin "${CHTA_COMMIT}"; git checkout -q FETCH_HEAD; \
     test "$(git rev-parse HEAD)" = "${CHTA_COMMIT}"
-# Einziger Eingriff in den Quellcode: an sechs Vergleichsfunktionen (miner.h, txmempool.h) wird das Wort `const` ergaenzt. Ohne das kompiliert
+# Einziger Eingriff in den Quellcode: an sieben Funktionen (Vergleichsfunktionen und ihre Hilfsfunktion) (miner.h, txmempool.h) wird das Wort `const` ergaenzt. Ohne das kompiliert
 # der alte Code mit der Boost-multi_index-Bibliothek dieser Debian-Version nicht (Fehler in miner.cpp, im ersten CI-Lauf gemessen).
 # Keine Verhaltensaenderung (nach unserer Kenntnis ist das dieselbe Korrektur, die Bitcoin Core spaeter selbst gemacht hat; nicht nachgeprueft). Die Datei steht im Repository (const-comparators.patch).
 COPY const-comparators.patch /tmp/const-comparators.patch

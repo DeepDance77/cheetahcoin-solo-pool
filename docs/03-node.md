@@ -5,7 +5,7 @@ Stand: **Der Container wurde noch nie gebaut und die Node noch nie gestartet.** 
 | Datei | Zweck |
 |---|---|
 | `cheetahcoin-node/Dockerfile` | Baut `cheetahcoind` und `cheetahcoin-cli` aus dem Quellcode (Debian 10 „buster“, OpenSSL 1.1, Boost 1.67, plus die kleine `const`-Korrektur unten), ohne Wallet, GUI, Tests, UPnP, ZMQ. Holt genau den Commit aus `versions.env` und bricht ab, wenn er nicht stimmt |
-| `cheetahcoin-node/const-comparators.patch` | Einziger Eingriff in den Quellcode: sechs Vergleichsfunktionen (`miner.h`, `txmempool.h`) bekommen ein `const`, sonst bricht `miner.cpp` mit der Boost-Bibliothek ab (gemessen im CI). Keine Verhaltensänderung |
+| `cheetahcoin-node/const-comparators.patch` | Einziger Eingriff in den Quellcode: sieben Funktionen (Vergleichsfunktionen und ihre Hilfsfunktion) (`miner.h`, `txmempool.h`) bekommen ein `const`, sonst bricht `miner.cpp` mit der Boost-Bibliothek ab (gemessen im CI). Keine Verhaltensänderung |
 | `cheetahcoin-node/versions.env` | Repository, Tag `v2.5.0`, fester Commit `4433f7f3…fb0`, bekannter Genesis-Hash (Mainnet) |
 | `cheetahcoin-node/entrypoint.sh` | Erzeugt RPC-Zugangsdaten, schreibt `cheetahcoin.conf` (nur `rpcauth`-Hash, plus `addnode=`-Zeilen), startet `cheetahcoind` |
 | `cheetahcoin-node/healthcheck.sh` | Gesund, wenn RPC antwortet; Warmup gilt als gesund |
