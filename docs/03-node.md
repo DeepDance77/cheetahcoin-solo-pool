@@ -10,7 +10,7 @@ Stand: **Der Container wurde noch nie gebaut und die Node noch nie gestartet.** 
 | `cheetahcoin-node/healthcheck.sh` | Gesund, wenn RPC antwortet; Warmup gilt als gesund |
 
 ## Warum aus dem Quellcode?
-Für Cheetahcoin kennen wir keine fertigen Linux-arm64-Binaries mit prüfbaren Prüfsummen. Wir erfinden keine Prüfsummen. Der Quellcode wird deshalb auf einem nativen amd64- und einem nativen arm64-Runner gebaut (kein Emulator). Der Code stammt aus der Bitcoin-Core-0.13-Familie und braucht ältere Bibliotheken; deshalb Debian 11.
+Für Cheetahcoin kennen wir keine fertigen Linux-arm64-Binaries mit prüfbaren Prüfsummen. Wir erfinden keine Prüfsummen. Der Quellcode wird deshalb auf einem nativen amd64- und einem nativen arm64-Runner gebaut (kein Emulator). Der Code stammt aus der Bitcoin-Core-0.13-Familie und braucht ältere Bibliotheken; deshalb Debian 11. Debian 11 wird nicht mehr gepflegt; die Paketquellen kommen aus `archive.debian.org` (Signaturen werden weiter geprüft, nur die Ablaufprüfung ist aus). Das ist ein bekannter Schwachpunkt für spätere Updates.
 
 ## Sicherheit
 - Zufälliges RPC-Passwort, nur in `/secrets/node-rpc.env` (0600); `cheetahcoin.conf` enthält nur den gesalzenen Hash.

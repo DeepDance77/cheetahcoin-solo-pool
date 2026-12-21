@@ -7,6 +7,11 @@
 FROM debian:bullseye-slim AS build
 ARG CHTA_REPO
 ARG CHTA_COMMIT
+# Debian 11 ist am Ende der Laufzeit (auch LTS): Die Paketquellen liegen nur noch im Archiv. Die Signaturen werden weiter geprueft,
+# nur die Ablaufpruefung der Release-Datei ist aus (das Archiv wird nicht mehr neu signiert).
+RUN set -eux; \
+    printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\n' > /etc/apt/sources.list; \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 RUN set -eux; \
     test -n "${CHTA_REPO}" && test -n "${CHTA_COMMIT}"; \
     apt-get update; \
@@ -30,6 +35,11 @@ RUN set -eux; cd /src; \
     /usr/local/bin/cheetahcoind --version | head -n 3
 
 FROM debian:bullseye-slim
+# Debian 11 ist am Ende der Laufzeit (auch LTS): Die Paketquellen liegen nur noch im Archiv. Die Signaturen werden weiter geprueft,
+# nur die Ablaufpruefung der Release-Datei ist aus (das Archiv wird nicht mehr neu signiert).
+RUN set -eux; \
+    printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\n' > /etc/apt/sources.list; \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends ca-certificates tini openssl libatomic1 libssl1.1 \
