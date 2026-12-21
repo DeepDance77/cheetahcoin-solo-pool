@@ -92,6 +92,16 @@ async def run(rpc: RpcClient, blocks: int, workdir: str, rpc_for_verify: RpcClie
     chain = rpc.call("getblockchaininfo")["chain"]
     if not rep.add(chain == "regtest", "Node laeuft im Regtest", f"chain={chain}"):
         return rep
+    # Cheetahcoin Core verlangt fuer getblocktemplate IMMER Peers und das Ende des Initial Block Download (src/rpc/mining.cpp;
+    # im CI-Lauf gemessen: "Cheetahcoin is downloading blocks..."). Die Regtest-Genesis ist alt, deshalb wird ein Block erzeugt
+    # (Adresse ohne Schluessel, nur im Regtest).
+    try:
+        if rpc.call("getblockcount") == 0:
+            rpc.call("generatetoaddress", [1, fresh_regtest_address()])
+            rep.add(True, "Startblock fuer das Ende des Initial Block Download erzeugt")
+    except Exception as exc:                                          # noqa: BLE001
+        rep.add(False, "Startblock fuer das Ende des Initial Block Download erzeugt", str(exc)[:200])
+        return rep
     with Database(os.path.join(workdir, "pool.db")) as db:
         SettingsStore(db).update({"network": "regtest"})
     rt = PoolRuntime(workdir, rpc, listen_host="127.0.0.1", stratum_port_override=0,
@@ -103,7 +113,7 @@ async def run(rpc: RpcClient, blocks: int, workdir: str, rpc_for_verify: RpcClie
         res = rt.service.set_payout({"address": addr, "confirm": True}, "regtest-e2e")
         if asyncio.iscoroutine(res):
             await res
-        for _ in range(100):
+        for _ in range(300):
             if rt.manager.current is not None:
                 break
             await asyncio.sleep(0.1)
