@@ -15,7 +15,7 @@ PolyForm Strict License 1.0.0 (`LICENSE`): nichtkommerzielle Nutzung erlaubt, Ve
 | React, React DOM | Dashboard | MIT |
 | Cheetahcoin Core 2.5.0 (aus dem Quellcode gebaut, ShorelineCrypto/Cheetahcoin, Bitcoin-Core-Fork) | Node (eigener Container) | MIT (laut Quellcode-Repository) |
 | tini | Init im Pool-Container | MIT |
-| Debian 11, OpenSSL 1.1, Boost 1.74, libevent (Bau- und Laufzeit-Image der Node) | Bibliotheken der Node | verschiedene (Boost: BSL-1.0, libevent: BSD-3-Clause, OpenSSL: OpenSSL/SSLeay) |
+| Debian 10, OpenSSL 1.1, Boost 1.67, libevent (Bau- und Laufzeit-Image der Node) | Bibliotheken der Node | verschiedene (Boost: BSL-1.0, libevent: BSD-3-Clause, OpenSSL: OpenSSL/SSLeay) |
 
 ## Nur Entwicklung / Test
 esbuild (MIT), TypeScript (Apache-2.0), @types/* (MIT), Playwright (Apache-2.0), httpx (BSD-3-Clause).

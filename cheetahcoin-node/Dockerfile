@@ -1,16 +1,16 @@
 # Cheetahcoin Core (CHTA, MIT), aus dem Quellcode gebaut. Wir kennen keine verifizierbaren fertigen Binaries fuer arm64.
 # Quelle und fester Commit stehen in cheetahcoin-node/versions.env (Pflicht-Build-Argumente CHTA_REPO und CHTA_COMMIT). Falscher Commit = Abbruch.
-# Der Quellcode ist alt (Bitcoin-Core-Familie um 0.13). Deshalb Debian 11 (bullseye) mit OpenSSL 1.1 und Boost 1.74 statt neuerer Versionen.
+# Der Quellcode ist alt (Bitcoin-Core-Familie um 0.13). Deshalb Debian 10 (buster) mit OpenSSL 1.1, Boost 1.67 und GCC 8 statt neuerer Versionen (mit Boost 1.74 aus Debian 11 bricht `miner.cpp` ab: gemessen im ersten CI-Lauf).
 # Der Bau dauert lange. GitHub Actions baut jede Architektur auf einem NATIVEN Runner (kein Emulator).
 # Auf dem Raspberry Pi 5 NOCH NICHT geprueft. Ob der Bau gelingt, zeigt erst der Lauf "Node-Image".
 
-FROM debian:bullseye-slim AS build
+FROM debian:buster-slim AS build
 ARG CHTA_REPO
 ARG CHTA_COMMIT
-# Debian 11 ist am Ende der Laufzeit (auch LTS): Die Paketquellen liegen nur noch im Archiv. Die Signaturen werden weiter geprueft,
+# Debian 10 ist am Ende der Laufzeit (auch LTS): Die Paketquellen liegen nur noch im Archiv. Die Signaturen werden weiter geprueft,
 # nur die Ablaufpruefung der Release-Datei ist aus (das Archiv wird nicht mehr neu signiert).
 RUN set -eux; \
-    printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\n' > /etc/apt/sources.list; \
+    printf 'deb http://archive.debian.org/debian buster main\ndeb http://archive.debian.org/debian-security buster/updates main\n' > /etc/apt/sources.list; \
     echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 RUN set -eux; \
     test -n "${CHTA_REPO}" && test -n "${CHTA_COMMIT}"; \
@@ -34,17 +34,17 @@ RUN set -eux; cd /src; \
     done; \
     /usr/local/bin/cheetahcoind --version | head -n 3
 
-FROM debian:bullseye-slim
-# Debian 11 ist am Ende der Laufzeit (auch LTS): Die Paketquellen liegen nur noch im Archiv. Die Signaturen werden weiter geprueft,
+FROM debian:buster-slim
+# Debian 10 ist am Ende der Laufzeit (auch LTS): Die Paketquellen liegen nur noch im Archiv. Die Signaturen werden weiter geprueft,
 # nur die Ablaufpruefung der Release-Datei ist aus (das Archiv wird nicht mehr neu signiert).
 RUN set -eux; \
-    printf 'deb http://archive.debian.org/debian bullseye main\ndeb http://archive.debian.org/debian-security bullseye-security main\n' > /etc/apt/sources.list; \
+    printf 'deb http://archive.debian.org/debian buster main\ndeb http://archive.debian.org/debian-security buster/updates main\n' > /etc/apt/sources.list; \
     echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends ca-certificates tini openssl libatomic1 libssl1.1 \
-      libevent-2.1-7 libevent-pthreads-2.1-7 libboost-system1.74.0 libboost-filesystem1.74.0 libboost-chrono1.74.0 \
-      libboost-program-options1.74.0 libboost-thread1.74.0; \
+      libevent-2.1-6 libevent-pthreads-2.1-6 libboost-system1.67.0 libboost-filesystem1.67.0 libboost-chrono1.67.0 \
+      libboost-program-options1.67.0 libboost-thread1.67.0; \
     rm -rf /var/lib/apt/lists/*
 COPY --from=build /usr/local/bin/cheetahcoind /usr/local/bin/cheetahcoin-cli /usr/local/bin/
 RUN (ldd /usr/local/bin/cheetahcoind | grep -i "not found" && exit 1 || true)
