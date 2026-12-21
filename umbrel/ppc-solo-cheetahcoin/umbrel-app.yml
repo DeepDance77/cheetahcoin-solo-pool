@@ -1,0 +1,44 @@
+manifestVersion: 1
+id: ppc-solo-cheetahcoin
+category: altcoin
+name: Cheetahcoin Solo Pool
+version: "__VERSION__"
+tagline: Cheetahcoin (CHTA) full node with your own solo mining pool
+description: >-
+  Cheetahcoin Solo Pool runs a Cheetahcoin full node (Cheetahcoin Core, a Bitcoin Core fork, MIT) and a Stratum V1 solo mining pool for SHA256d miners
+  (Bitaxe, NerdAxe, Antminer, Whatsminer, CGMiner and others) in a single app.
+
+
+  This is real solo mining: there is no pool fee and no shared payout. If one of your miners finds a valid block, the
+  block reward goes straight to the Cheetahcoin address you enter in the dashboard. The app never asks for or stores private keys.
+
+
+  Miner connection:
+    - URL: `stratum+tcp://<your-device-ip>:9884`
+    - Username: `<your CHTA address>.<worker name>` (or just the worker name if the payout address is set in the dashboard)
+    - Password: anything (e.g. `x`)
+
+
+  Notes:
+    - The node needs to download and verify the whole Cheetahcoin blockchain first. This takes many hours up to days.
+    - Cheetahcoin is a small meme coin (SHA-256, 2-minute blocks, 10,000 CHTA per block). Addresses start with C. Use an address you control.
+    - Cheetahcoin uses a special difficulty rule (randomSpike): the difficulty of a block depends on the block timestamp, and some blocks are practically unsolvable by design. Solo mining can therefore take much longer than the displayed network difficulty suggests.
+    - The pool hands out work only after the node is synchronized and a payout address is set.
+    - Open the dashboard through the device IP address so the dashboard shows the right miner address.
+    - The dashboard has no password. Only use it inside your home network and never expose its port to the internet.
+    - Status: new software. Block finding was verified against a simulated node only; the node image has not been built and tested on a real node, mainnet, Docker or the Raspberry Pi yet. This is documented in the repository. Check the release notes before you rely on it.
+developer: Cheetahcoin Solo Pool contributors
+website: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool
+repo: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool
+support: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool/issues
+submitter: Cheetahcoin Solo Pool contributors
+submission: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool
+dependencies: []
+port: 8789
+icon: https://raw.githubusercontent.com/__GITHUB_OWNER__/__STORE_REPO__/main/ppc-solo-cheetahcoin/icon.svg?rev=2
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+releaseNotes: >-
+  See the project changelog: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool/blob/main/CHANGELOG.md

@@ -1,0 +1,66 @@
+name: Node-Image
+# Baut Cheetahcoin Node aus dem Quellcode (fester Commit aus cheetahcoin-node/versions.env) NATIV je Architektur, ohne Veroeffentlichung.
+# amd64 laeuft auf ubuntu-latest, arm64 auf dem nativen ARM-Runner (ubuntu-24.04-arm). Emulation waere fuer diesen Bau viel zu langsam.
+# Rauchtest: Programme starten mit --version, danach Mainnet offline: Kettenparameter (Genesis, Ports), Adress-Praefixe gegen den Pool.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["cheetahcoin-node/**", ".github/workflows/node-image.yml"]
+permissions:
+  contents: read
+jobs:
+  node:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: amd64, runner: ubuntu-latest }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quelle laden
+        run: grep -v '^#' cheetahcoin-node/versions.env >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+      - name: Node-Image bauen (${{ matrix.arch }})
+        uses: docker/build-push-action@v6
+        with:
+          context: cheetahcoin-node
+          platforms: linux/${{ matrix.arch }}
+          load: true
+          tags: cheetahcoin-node:ci
+          build-args: |
+            CHTA_REPO=${{ env.CHTA_REPO }}
+            CHTA_COMMIT=${{ env.CHTA_COMMIT }}
+          cache-from: type=gha,scope=node-${{ matrix.arch }}
+          cache-to: type=gha,scope=node-${{ matrix.arch }},mode=max
+      - name: Rauchtest
+        run: |
+          docker run --rm --entrypoint cheetahcoind cheetahcoin-node:ci --version | head -3
+          docker run --rm --entrypoint cheetahcoin-cli cheetahcoin-node:ci --version | head -2
+          docker run --rm --entrypoint sh cheetahcoin-node:ci -c 'uname -m; ldd /usr/local/bin/cheetahcoind | grep -ci "not found" || true'
+      - name: Start mit dem echten Entrypoint (wie im Betrieb, Mainnet, listen=1)
+        run: |
+          docker run -d --name chtafull -e CHTA_NETWORK=main -e PEER_KICK=0 cheetahcoin-node:ci
+          sleep 40
+          docker ps --filter name=chtafull --format '{{.Names}} {{.Status}}'
+          docker logs chtafull 2>&1 | tail -15
+          test "$(docker inspect -f '{{.State.Running}}' chtafull)" = "true"
+          docker exec chtafull /usr/local/bin/healthcheck.sh
+          docker exec chtafull sh -c 'u=$(sed -n "s/^RPC_USER=//p" /secrets/node-rpc.env); p=$(sed -n "s/^RPC_PASSWORD=//p" /secrets/node-rpc.env); printf "%s\n" "$p" | cheetahcoin-cli -rpcport=8536 -rpcuser="$u" -stdinrpcpass getblockchaininfo | head -5'
+          docker rm -f chtafull
+      - name: Mainnet offline (Genesis, Ports, Adress-Pruefung gegen den Pool)
+        run: |
+          docker run -d --name chtamain --network host --entrypoint sh cheetahcoin-node:ci -c \
+            'mkdir -p /tmp/m && exec cheetahcoind -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 -port=19022 -connect=0 -listen=0 -dnsseed=0'
+          for i in $(seq 1 30); do docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockchaininfo >/dev/null 2>&1 && break; sleep 2; done
+          docker ps -a --filter name=chtamain --format '{{.Names}} {{.Status}}'
+          docker logs chtamain 2>&1 | tail -30 || true
+          docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockchaininfo | head -12
+          docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockhash 0
+          docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getnetworkinfo | head -8
+          if [ "${{ matrix.arch }}" = "amd64" ]; then
+            python3 scripts/node_address_check.py --rpc-url http://127.0.0.1:19021/ --rpc-user u --rpc-password p
+          fi
+          docker rm -f chtamain

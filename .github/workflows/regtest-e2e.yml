@@ -1,0 +1,61 @@
+name: Regtest gegen echte Node
+# Baut die ECHTE Cheetahcoin-Node (fester Commit aus cheetahcoin-node/versions.env, amd64), startet zwei verbundene Regtest-Nodes und laesst den Pool
+# mit dem Testminer drei Bloecke finden, die die Node annehmen muss. Prueft ausserdem die Adress-Praefixe des Pools gegen die Node (Mainnet offline).
+# Aendert nichts, veroeffentlicht nichts. Der erste Lauf kompiliert die Node (lang), spaetere Laeufe nutzen den Build-Cache.
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    paths: ["stratum/**", "common/**", "backend/**", "scripts/regtest_e2e.py", "scripts/node_address_check.py", "cheetahcoin-node/**", ".github/workflows/regtest-e2e.yml"]
+permissions:
+  contents: read
+jobs:
+  regtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Quelle laden
+        run: grep -v '^#' cheetahcoin-node/versions.env >> "$GITHUB_ENV"
+      - uses: docker/setup-buildx-action@v3
+      - name: Node-Image bauen (amd64)
+        uses: docker/build-push-action@v6
+        with:
+          context: cheetahcoin-node
+          platforms: linux/amd64
+          load: true
+          tags: cheetahcoin-node:ci
+          build-args: |
+            CHTA_REPO=${{ env.CHTA_REPO }}
+            CHTA_COMMIT=${{ env.CHTA_COMMIT }}
+          cache-from: type=gha,scope=node-amd64
+          cache-to: type=gha,scope=node-amd64,mode=max
+      - name: Node-Version
+        run: docker run --rm --entrypoint cheetahcoind cheetahcoin-node:ci --version | head -3
+      - name: Adress-Pruefung des Pools gegen die echte Node (Mainnet offline)
+        run: |
+          docker run -d --name chtamain --network host --entrypoint sh cheetahcoin-node:ci -c \
+            'mkdir -p /tmp/m && exec cheetahcoind -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 -port=19022 -connect=0 -listen=0 -dnsseed=0'
+          for i in $(seq 1 30); do docker exec chtamain cheetahcoin-cli -datadir=/tmp/m -rpcuser=u -rpcpassword=p -rpcport=19021 getblockchaininfo >/dev/null 2>&1 && break; sleep 2; done
+          docker ps -a --filter name=chtamain --format '{{.Names}} {{.Status}}'
+          docker logs chtamain 2>&1 | tail -30 || true
+          python scripts/node_address_check.py --rpc-url http://127.0.0.1:19021/ --rpc-user u --rpc-password p
+          docker rm -f chtamain
+      - name: Zwei verbundene Regtest-Nodes starten
+        run: |
+          docker run -d --name n1 --network host --entrypoint sh cheetahcoin-node:ci -c \
+            'mkdir -p /tmp/d1 && exec cheetahcoind -regtest -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 -port=19002 -listen=1'
+          docker run -d --name n2 --network host --entrypoint sh cheetahcoin-node:ci -c \
+            'mkdir -p /tmp/d2 && exec cheetahcoind -regtest -datadir=/tmp/d2 -rpcuser=u -rpcpassword=p -rpcport=19005 -port=19004 -listen=1 -connect=127.0.0.1:19002'
+          sleep 10
+          docker exec n1 cheetahcoin-cli -regtest -datadir=/tmp/d1 -rpcuser=u -rpcpassword=p -rpcport=19001 getconnectioncount
+      - name: Pool-Tests (Python)
+        run: PYTHONPATH=common:backend:tests:stratum python -m unittest discover -s tests -q
+      - name: Blockfindung gegen die echte Node
+        run: PYTHONPATH=common:backend:tests:stratum python scripts/regtest_e2e.py --rpc-url http://127.0.0.1:19001/ --rpc-user u --rpc-password p --blocks 3
+      - name: Node-Protokoll bei Fehler
+        if: failure()
+        run: docker logs n1 2>&1 | tail -80; docker logs n2 2>&1 | tail -40
