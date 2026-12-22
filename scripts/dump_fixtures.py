@@ -46,7 +46,7 @@ async def build(out_dir: str) -> dict:
         os.makedirs(out_dir, exist_ok=True)
         shapes = {}
         for name, path in ENDPOINTS.items():
-            st, data, _ = await h.api("GET", path, host="192.168.178.50:8789", token=None if name == "auth_state" else "auto")
+            st, data, _ = await h.api("GET", path, host="192.168.178.50:8791", token=None if name == "auth_state" else "auto")
             assert st == 200, (name, st, data)
             with open(os.path.join(out_dir, f"{name}.json"), "w", encoding="utf-8") as fh:
                 json.dump(data, fh, indent=1, sort_keys=True, ensure_ascii=False)

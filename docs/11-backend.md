@@ -43,7 +43,7 @@ Alle Werte aus dem Auftrag, validiert nach Typ und Bereich, Fehler feldweise. Ei
 - **Ohne Auszahladresse gibt der Pool keine Jobs aus.** Die Oberfläche nennt den Grund.
 
 ## Zugriffsschutz (seit 0.2.0, kein Passwort)
-- Es gibt **keine Anmeldung und keine Ersteinrichtung mehr**. Jeder, der den Port 8789 erreicht, darf alles ändern. Der Pool gehört deshalb nur ins Heimnetz, der Dashboard-Port nie in eine Router-Freigabe.
+- Es gibt **keine Anmeldung und keine Ersteinrichtung mehr**. Jeder, der den Port 8791 erreicht, darf alles ändern. Der Pool gehört deshalb nur ins Heimnetz, der Dashboard-Port nie in eine Router-Freigabe.
 - **Host-Allow-List gegen DNS-Rebinding** (`routes.host_allowed`): erlaubt sind IP-Adressen, `localhost`, Namen ohne Punkt und `*.local/.lan/.home/.internal`. Weitere Namen per Umgebungsvariable `ALLOWED_HOSTS` (kommagetrennt). Andere Namen: HTTP 403 `host_not_allowed`.
 - **Herkunftsprüfung für Änderungen** (POST/PUT/PATCH/DELETE): `Origin` muss zur Adresse des Dashboards passen, `Sec-Fetch-Site: cross-site` und `Origin: null` werden abgewiesen (403 `cross_site`). Dasselbe prüft der WebSocket (Close-Code 4403).
 - Eine geänderte Auszahladresse verlangt weiterhin eine Bestätigung und erzeugt das Ereignis `payout_changed`.

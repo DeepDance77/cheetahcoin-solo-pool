@@ -16,7 +16,7 @@ class ClassifyTest(unittest.TestCase):
 
 class HostHeaderTest(unittest.TestCase):
     def test_parsing(self):
-        self.assertEqual(parse_host_header("192.168.1.5:8789"), "192.168.1.5")
+        self.assertEqual(parse_host_header("192.168.1.5:8791"), "192.168.1.5")
         self.assertEqual(parse_host_header("pool.local"), "pool.local")
         self.assertEqual(parse_host_header("pool.local:80"), "pool.local")
         for bad in (None, "", "[::1]:80", "bad host", "a;b", "x" * 300, 5, "a:b:c"):
@@ -29,16 +29,16 @@ class DetectTest(unittest.TestCase):
         return detect_addresses(interfaces=lambda: IFACES, **kw)
 
     def test_priority_setting_env_request_interface(self):
-        r = self.detect(request_host="192.168.178.60:8789", pool_hostname="pool.example.org", env={"POOL_HOST": "env.lan"})
+        r = self.detect(request_host="192.168.178.60:8791", pool_hostname="pool.example.org", env={"POOL_HOST": "env.lan"})
         self.assertEqual([c["source"] for c in r["candidates"]][:3], ["setting", "env:POOL_HOST", "request-host"])
         self.assertEqual(r["recommended_host"], "pool.example.org")
 
     def test_request_host_beats_interfaces_and_loopback_is_ignored(self):
-        r = self.detect(request_host="192.168.178.60:8789")
+        r = self.detect(request_host="192.168.178.60:8791")
         self.assertEqual((r["recommended_host"], r["candidates"][0]["source"]), ("192.168.178.60", "request-host"))
         self.assertEqual({i["ifname"] for i in r["interfaces"]}, {"eth0", "docker0"})
-        self.assertEqual(self.detect(request_host="localhost:8789")["recommended_host"], "192.168.178.50")
-        self.assertEqual(self.detect(request_host="127.0.0.1:8789")["recommended_host"], "192.168.178.50")
+        self.assertEqual(self.detect(request_host="localhost:8791")["recommended_host"], "192.168.178.50")
+        self.assertEqual(self.detect(request_host="127.0.0.1:8791")["recommended_host"], "192.168.178.50")
 
     def test_interfaces_are_marked_as_possibly_container_addresses(self):
         r = self.detect()

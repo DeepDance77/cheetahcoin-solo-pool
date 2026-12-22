@@ -3,7 +3,7 @@
 ## 0.1.0
 Erste Version des Cheetahcoin Solo Pools (CHTA), abgeleitet vom Bitcoin Cash Solo Pool 0.1.3 (enthält dessen Node-Einstellungen über `node-tuning.env`, die Versionsanzeige und den Prune-Hinweis).
 - Node: **Cheetahcoin Core v2.5.0** (ShorelineCrypto/Cheetahcoin, MIT), **aus dem Quellcode gebaut** (fester Commit in `cheetahcoin-node/versions.env`, amd64 und arm64 nativ). Port P2P 8537, RPC 8536 (intern).
-- Stratum V1, SHA256d. Pool-Ports: Dashboard 8789, Stratum 9884.
+- Stratum V1, SHA256d. Pool-Ports: Dashboard 8791, Stratum 9884.
 - **8 Nachkommastellen** (1 CHTA = 100.000.000), Blockbelohnung laut Quellcode 10.000 CHTA.
 - **Keine Pflichtausgaben** in der Coinbase: die ganze Belohnung geht an die eigene Adresse. Nennt eine Blockvorlage künftig doch welche, baut der Pool keinen Block („unsupported-coinbase-rule“). Coinbase-Transaktionsversion 1.
 - Adressen: Base58Check (`C…` und `3…`; Test/Regtest Versionsbyte 88/196). Kein Bech32, kein CashAddr, kein SegWit: Eine Vorlage mit SegWit-Regel wird abgelehnt („unsupported-segwit“).

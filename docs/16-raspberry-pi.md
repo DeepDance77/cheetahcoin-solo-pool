@@ -15,7 +15,7 @@
    - **Fertige Images** (nach Phase 19): `NODE_IMAGE` und `POOL_IMAGE` auf die Images aus der GitHub Container Registry setzen und `docker compose pull`.
    - **Selbst bauen:** `CHTA_REPO` und `CHTA_COMMIT` eintragen (stehen in `cheetahcoin-node/versions.env`), danach `docker compose build` (auf dem Pi ARM64 nativ; der Bau der Node aus dem Quellcode dauert **sehr lange**, deshalb besser die fertigen Images nehmen).
 4. `docker compose up -d`
-5. Im Browser `http://<IP-des-Pi>:8789` öffnen (**über die IP-Adresse**, damit die Verbindungsseite die richtige Adresse vorschlägt), Auszahladresse eintragen (es gibt kein Passwort).
+5. Im Browser `http://<IP-des-Pi>:8791` öffnen (**über die IP-Adresse**, damit die Verbindungsseite die richtige Adresse vorschlägt), Auszahladresse eintragen (es gibt kein Passwort).
 6. Warten, bis die Node synchron ist (Dashboard → Übersicht → Node). Erst dann gibt der Pool Jobs aus.
 7. Miner auf `stratum+tcp://<IP-des-Pi>:9884`, Benutzername `<Adresse>.<Workername>`, Passwort `x` stellen.
 

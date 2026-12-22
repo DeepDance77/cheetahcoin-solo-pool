@@ -7,7 +7,7 @@ Umgebungsvariablen (mit Standardwerten):
   DATA_DIR=/data              Datenbank, Journal, Sicherungen
   SECRETS_DIR=/secrets        RPC-Zugangsdaten der Node (node-rpc.env), Einrichtungscode
   NODE_HOST=node              Hostname des Node-Containers (RPC-Port steht in node-rpc.env)
-  DASHBOARD_PORT=8789         Port des Dashboards
+  DASHBOARD_PORT=8791         Port des Dashboards
   FRONTEND_DIR=/app/frontend  gebautes Frontend (optional)
   TRUST_PROXY=0               1 = X-Forwarded-For beachten (nur hinter einem vertrauenswuerdigen Proxy)
   FRAME_ANCESTORS=            zusaetzliche erlaubte Einbettungs-Urspruenge (z. B. fuer Umbrel)
@@ -48,7 +48,7 @@ async def run() -> None:
     data_dir = os.environ.get("DATA_DIR", "/data")
     secrets_dir = os.environ.get("SECRETS_DIR", "/secrets")
     node_host = os.environ.get("NODE_HOST", "node")
-    port = int(os.environ.get("DASHBOARD_PORT", "8789"))
+    port = int(os.environ.get("DASHBOARD_PORT", "8791"))
     creds = os.path.join(secrets_dir, "node-rpc.env")
     wait_for_credentials(creds)
     rpc = RpcClient.from_env_file(creds, node_host, timeout=15.0)

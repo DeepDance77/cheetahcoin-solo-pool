@@ -16,13 +16,13 @@ Der Pool entstand aus dem Bitcoin Cash Solo Pool und wurde für Cheetahcoin (CHT
 
 **Besondere Schwierigkeitsregel (randomSpike, ab Blockhöhe 5221830):** Die Schwierigkeit eines Blocks hängt von seinem Zeitstempel ab. Je nach Zeitabstand zum Vorgängerblock gilt die normale Schwierigkeit, ein sehr leichter „Cheetah“-Wert oder ein extrem schwerer „Spike“-Wert, der praktisch nicht lösbar ist. Der Pool rechnet das **nie selbst**: Er nimmt Zeitstempel und Ziel immer zusammen aus der Blockvorlage der Node, verändert den Zeitstempel nicht (kein ntime-Rolling) und zeigt die Stufe im Dashboard an. Wie oft die Stufen in der Praxis vorkommen, ist ungemessen.
 
-Läuft neben den anderen Solo Pools (Peercoin, eCash, DigiByte, Bitcoin Cash, BCH2, Bitcoin, Bitcoin Silver, Fractal Bitcoin) auf demselben Pi: eigene Ports (Dashboard 8789, Stratum 9884, P2P 8537 auf dem Host).
+Läuft neben den anderen Solo Pools (Peercoin, eCash, DigiByte, Bitcoin Cash, BCH2, Bitcoin, Bitcoin Silver, Fractal Bitcoin) auf demselben Pi: eigene Ports (Dashboard 8791, Stratum 9884, P2P 8537 auf dem Host).
 
 ## Systemvoraussetzungen
 Raspberry Pi 5 (4 GB, besser 8 GB) mit SSD, oder ein AMD64-/ARM64-Linux-Rechner; Docker mit Compose; ausreichend Speicher für die Blockchain (ab 100 GB frei empfohlen, oder `PRUNE_MB` setzen); Internet für die Node.
 
 ## Installation
-- **Raspberry Pi 5 / Debian / Ubuntu:** [`docs/16-raspberry-pi.md`](docs/16-raspberry-pi.md). Kurzfassung: `cp .env.example .env`, `docker compose up -d`, Dashboard `http://<IP>:8789` (kein Passwort, nur im Heimnetz betreiben).
+- **Raspberry Pi 5 / Debian / Ubuntu:** [`docs/16-raspberry-pi.md`](docs/16-raspberry-pi.md). Kurzfassung: `cp .env.example .env`, `docker compose up -d`, Dashboard `http://<IP>:8791` (kein Passwort, nur im Heimnetz betreiben).
 - **Umbrel:** eigener App-Store, siehe [`docs/18-umbrel.md`](docs/18-umbrel.md).
 - **5tratumOS:** [`docs/17-5tratumos.md`](docs/17-5tratumos.md) (Einbindung fremder Stores ungeklärt).
 

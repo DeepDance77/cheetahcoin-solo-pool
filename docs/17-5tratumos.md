@@ -12,7 +12,7 @@ Ob 5tratumOS **eigene (fremde) App-Stores** einbinden kann und wie, ist aus den 
 1. Store-Verzeichnis erzeugen und als eigenes GitHub-Repository veröffentlichen (siehe `docs/18-umbrel.md`).
 2. In der Oberfläche von 5tratumOS nach der Möglichkeit suchen, einen **Community-/Custom-Store per GitHub-URL** hinzuzufügen (so wie in umbrelOS). Wenn vorhanden: URL des Store-Repositorys eintragen, App „Cheetahcoin Solo Pool" installieren.
 3. Wenn 5tratumOS das nicht anbietet: **Nicht** auf dem System herumbasteln. Alternativen: (a) den Hersteller über dessen offizielle Kanäle nach der Einbindung fremder Apps fragen, (b) den Pi mit Raspberry Pi OS betreiben (Phase 16), (c) die Docker-Compose-Variante aus `docker-compose.yml` neben 5tratumOS betreiben – **nur** wenn dessen Dokumentation das ausdrücklich erlaubt.
-4. Nach der Installation: Dashboard über den Port der App öffnen (8789, direkt), dann wie in Phase 16 (kein Passwort).
+4. Nach der Installation: Dashboard über den Port der App öffnen (8791, direkt), dann wie in Phase 16 (kein Passwort).
 
 ## Anforderungen aus dem Auftrag
 | Anforderung | Stand |
@@ -20,5 +20,5 @@ Ob 5tratumOS **eigene (fremde) App-Stores** einbinden kann und wie, ist aus den 
 | als eigenständige App installierbar | Umbrel-Format vorhanden und geprüft; Installation in 5tratumOS **ungeprüft** |
 | keine internen Systemdateien verändern | erfüllt (die App schreibt nur in ihren eigenen App-Datenordner) |
 | Installation über die App-Oberfläche | abhängig von der Store-Einbindung (siehe oben) |
-| Dashboard direkt erreichbar | über den App-Proxy (Port 8789) – ungeprüft |
+| Dashboard direkt erreichbar | über den App-Proxy (Port 8791) – ungeprüft |
 | Updates ohne Datenverlust | Daten liegen unter `${APP_DATA_DIR}/data`; Update ersetzt nur die Images – ungeprüft |

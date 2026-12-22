@@ -36,7 +36,7 @@ def classify_ip(ip: str) -> str:
 
 
 def parse_host_header(host: str | None) -> str | None:
-    """'192.168.1.5:8789' -> '192.168.1.5', '[::1]:80' -> None (nur IPv4/Namen), 'pool.local' -> 'pool.local'."""
+    """'192.168.1.5:8791' -> '192.168.1.5', '[::1]:80' -> None (nur IPv4/Namen), 'pool.local' -> 'pool.local'."""
     if not host or not isinstance(host, str):
         return None
     host = host.strip()

@@ -29,12 +29,12 @@ RUN groupadd -g 1500 chta && useradd -u 1500 -g 1500 -m chta \
     && mkdir -p /data /secrets /app/frontend && chown -R 1500:1500 /data /secrets
 COPY --from=frontend /src/dist /app/frontend
 
-ENV DATA_DIR=/data SECRETS_DIR=/secrets NODE_HOST=node DASHBOARD_PORT=8789 FRONTEND_DIR=/app/frontend LOG_LEVEL=INFO
+ENV DATA_DIR=/data SECRETS_DIR=/secrets NODE_HOST=node DASHBOARD_PORT=8791 FRONTEND_DIR=/app/frontend LOG_LEVEL=INFO
 USER chta
 VOLUME ["/data", "/secrets"]
-# 9884 = Stratum (Miner), 8789 = Dashboard
-EXPOSE 9884 8789
+# 9884 = Stratum (Miner), 8791 = Dashboard
+EXPOSE 9884 8791
 # Lebenszeichen der API (ohne Anmeldung): antwortet nur, wenn Prozess, Datenbank und HTTP-Schicht arbeiten.
 HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=3 \
-  CMD ["python", "-c", "import os,sys,urllib.request as u; sys.exit(0 if u.urlopen('http://127.0.0.1:%s/api/health/live' % os.environ.get('DASHBOARD_PORT','8789'), timeout=5).status == 200 else 1)"]
+  CMD ["python", "-c", "import os,sys,urllib.request as u; sys.exit(0 if u.urlopen('http://127.0.0.1:%s/api/health/live' % os.environ.get('DASHBOARD_PORT','8791'), timeout=5).status == 200 else 1)"]
 ENTRYPOINT ["/usr/bin/tini", "--", "python", "-m", "app"]

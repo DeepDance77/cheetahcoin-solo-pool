@@ -331,7 +331,7 @@ export const EN: Record<string, string> = {
   "„{name}“ ersetzt <strong>alle</strong> aktuellen Pool-Daten (Einstellungen, Blockhistorie, Statistik). Das kann nicht rückgängig gemacht werden.": "“{name}” replaces <strong>all</strong> current pool data (settings, block history, statistics). This cannot be undone.",
   "Zugriff und Sicherheit": "Access and security",
   "Dieses Dashboard hat <strong>kein Passwort</strong>. Jeder, der es im Netzwerk erreichen kann, darf Einstellungen ändern, auch die Auszahladresse.": "This dashboard has <strong>no password</strong>. Anyone who can reach it on the network may change settings, including the payout address.",
-  "Betreibe den Pool nur im eigenen Heimnetz und gib den Dashboard-Port (8789) nie im Router frei.": "Run the pool only on your own home network and never forward the dashboard port (8789) on your router.",
+  "Betreibe den Pool nur im eigenen Heimnetz und gib den Dashboard-Port (8791) nie im Router frei.": "Run the pool only on your own home network and never forward the dashboard port (8791) on your router.",
   "Für die Miner genügt der Stratum-Port. Das Dashboard braucht keine Freigabe nach außen.": "The stratum port is enough for miners. The dashboard needs no external access.",
   "Eine geänderte Auszahladresse verlangt eine Bestätigung und wird im Ereignisprotokoll festgehalten.": "Changing the payout address requires confirmation and is recorded in the event log.",
   "Anfragen von fremden Webseiten und fremden Hostnamen werden abgewiesen.": "Requests from foreign websites and foreign hostnames are rejected.",

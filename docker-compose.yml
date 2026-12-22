@@ -1,5 +1,5 @@
 # Cheetahcoin Solo Pool: Node + Pool (Stratum + Dashboard). Start:  cp .env.example .env && docker compose up -d
-# Das Dashboard erreichst du unter http://<IP-des-Geraets>:8789 (kein Passwort).
+# Das Dashboard erreichst du unter http://<IP-des-Geraets>:8791 (kein Passwort).
 # NICHT AUSGEFUEHRT in der Entwicklungsumgebung (kein Docker-Daemon). Die Datei ist mit `docker compose config` auf Gueltigkeit geprueft.
 name: cheetahcoin-solo-pool
 
@@ -53,7 +53,7 @@ services:
       - secrets:/secrets
     ports:
       - "${STRATUM_PORT:-9884}:9884"      # Miner (der Port im Container bleibt 9884, siehe docs/15-docker.md)
-      - "${DASHBOARD_PORT:-8789}:8789"    # Dashboard (kein Passwort: nur im Heimnetz betreiben)
+      - "${DASHBOARD_PORT:-8791}:8791"    # Dashboard (kein Passwort: nur im Heimnetz betreiben)
     networks: [internal, edge]
     mem_limit: ${POOL_MEM_LIMIT:-512m}
     read_only: true

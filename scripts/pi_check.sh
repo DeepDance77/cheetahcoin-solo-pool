@@ -64,7 +64,7 @@ else
 fi
 
 # --- Ports
-PORT_STRATUM="${STRATUM_PORT:-9884}"; PORT_DASH="${DASHBOARD_PORT:-8789}"
+PORT_STRATUM="${STRATUM_PORT:-9884}"; PORT_DASH="${DASHBOARD_PORT:-8791}"
 if have ss; then
   ss -ltn 2>/dev/null | grep -q ":$PORT_STRATUM " && ok "Stratum-Port $PORT_STRATUM lauscht" || bad "Stratum-Port $PORT_STRATUM lauscht nicht"
   ss -ltn 2>/dev/null | grep -q ":$PORT_DASH " && ok "Dashboard-Port $PORT_DASH lauscht" || bad "Dashboard-Port $PORT_DASH lauscht nicht"

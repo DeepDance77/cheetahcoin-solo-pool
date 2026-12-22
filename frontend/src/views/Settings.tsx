@@ -212,7 +212,7 @@ export function Settings() {
       <Panel title={tr("Zugriff und Sicherheit")}>
         <p><Rich text={tr("Dieses Dashboard hat <strong>kein Passwort</strong>. Jeder, der es im Netzwerk erreichen kann, darf Einstellungen ändern, auch die Auszahladresse.")} /></p>
         <ul className="plain">
-          <li>{tr("Betreibe den Pool nur im eigenen Heimnetz und gib den Dashboard-Port (8789) nie im Router frei.")}</li>
+          <li>{tr("Betreibe den Pool nur im eigenen Heimnetz und gib den Dashboard-Port (8791) nie im Router frei.")}</li>
           <li>{tr("Für die Miner genügt der Stratum-Port. Das Dashboard braucht keine Freigabe nach außen.")}</li>
           <li>{tr("Eine geänderte Auszahladresse verlangt eine Bestätigung und wird im Ereignisprotokoll festgehalten.")}</li>
           <li>{tr("Anfragen von fremden Webseiten und fremden Hostnamen werden abgewiesen.")}</li>

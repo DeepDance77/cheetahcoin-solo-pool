@@ -34,7 +34,7 @@ support: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool/issues
 submitter: Cheetahcoin Solo Pool contributors
 submission: https://github.com/__GITHUB_OWNER__/cheetahcoin-solo-pool
 dependencies: []
-port: 8789
+port: 8791
 icon: https://raw.githubusercontent.com/__GITHUB_OWNER__/__STORE_REPO__/main/ppc-solo-cheetahcoin/icon.svg?rev=2
 gallery: []
 path: ""
