@@ -9,7 +9,7 @@ Eigene Cheetahcoin Full Node mit Stratum-V1-Solo-Mining-Pool für Raspberry Pi 5
 - Dashboard (React): Übersicht, Miner, Blöcke, Diagnose, Verbindung, Einstellungen.
 - Keine privaten Schlüssel im Pool: Auszahlung per Coinbase direkt an **deine** Adresse.
 
-## Status: neu, in Entwicklung (0.1.1)
+## Status: neu, in Entwicklung (0.1.2)
 Der Pool entstand aus dem Bitcoin Cash Solo Pool und wurde für Cheetahcoin (CHTA) nach dem Quellcode von Cheetahcoin v2.5.0 angepasst. Die Node wird aus dem Quellcode gebaut (es gibt keine Binaries, deren Prüfsummen wir kennen). **Im CI (GitHub Actions) gemessen:** Die Node baut und startet auf amd64 und arm64, der Genesis-Hash stimmt, sie verbindet sich mit echten Peers und beginnt zu synchronisieren, die Adress-Prüfung des Pools stimmt mit `validateaddress` der echten Node überein, und im Regtest fand der Pool drei Blöcke, die die echte Node annahm (mit einem Test-Image, dessen Regtest-Genesis leichter ist; Einzelheiten und Einschränkungen: [`docs/LIVE-CHECKS.md`](docs/LIVE-CHECKS.md)). **Nicht gelaufen:** vollständiger Mainnet-Sync, Blockvorlage und Schwierigkeitsstufen im Mainnet, Raspberry Pi 5, Docker-Compose-/Umbrel-Betrieb, umbrelOS, 5tratumOS, echter Blockfund. Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Der Node-Quellcode wurde nicht auf Schadcode geprüft.
 
 **Ehrliche Einordnung:** Cheetahcoin ist ein kleiner Meme-Coin ohne bekannte Börsennotierung (Stand unserer Recherche); der Reiz liegt im Ausprobieren und Lernen, nicht in einem sicheren Gewinn. Die Netzwerkaktivität hat der Betreiber bestätigt (nicht nachgeprüft).

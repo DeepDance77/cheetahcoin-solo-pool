@@ -1,6 +1,6 @@
 # Live-Prüfungen (nur mit echter Cheetahcoin-Node möglich)
 
-Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Diese App ist neu (0.1.1). Gegen eine echte Node geprüft ist bisher **nur, was unter „Gemessen im CI“ steht**; alles andere stammt aus dem Quellcode v2.5.0 (ShorelineCrypto/Cheetahcoin, MIT) und ist ungemessen.
+Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Diese App ist neu (0.1.2). Gegen eine echte Node geprüft ist bisher **nur, was unter „Gemessen im CI“ steht**; alles andere stammt aus dem Quellcode v2.5.0 (ShorelineCrypto/Cheetahcoin, MIT) und ist ungemessen.
 
 ## Gemessen im CI (GitHub Actions, 2026-12-21)
 - Die Node (v2.5.0, `Cheetahcoin Core Daemon version v2.5.0.0-randomSpike-P14x`) **baut und startet auf amd64 und arm64** (native GitHub-Runner, nicht der Raspberry Pi). Der Genesis-Hash stimmt mit dem Quellcode überein.
@@ -35,5 +35,5 @@ Aufruf auf dem Pi: `curl -s https://raw.githubusercontent.com/<OWNER>/cheetahcoi
 | randomSpike: Wie oft liefert die Node welche Stufe? Wie verhält sich `bits` zu `curtime` in der Vorlage? | ungemessen. Der Pool verändert `ntime` nie. Eine Strategie, die Zeit für die leichte Cheetah-Stufe zu wählen, ist **bewusst nicht eingebaut** |
 | Reife 100 Blöcke | ungeprüft (Quellcode: `COINBASE_MATURITY` 100) |
 | Start auf dem Pi 5, Docker-Compose-Betrieb, umbrelOS, 5tratumOS | ungetestet |
-| Echter Blockfund | nicht erfolgt |
+| Echter Blockfund | **1 Block im Mainnet, vom Betreiber gemeldet** (22.12.2026, Höhe 5.349.138, 312,5 CHTA laut Benachrichtigung in ControlMyMiner; die Auszahlung an die eigene Adresse hat laut Betreiber geklappt). Ich habe es nicht selbst in der Blockchain nachgeprüft, und es ist ein einzelner Fund. Die Höhe liegt über 5.221.830, also galt die randomSpike-Regel. |
 | Netzwerkaktivität (Blöcke werden gefunden) | vom Betreiber bestätigt („Cheetahcoin lebt“, 2026-12-21), nicht nachgeprüft |

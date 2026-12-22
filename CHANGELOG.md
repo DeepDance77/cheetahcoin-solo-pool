@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.2
+- Texte korrigiert: Die Blockbelohnung startete bei 10.000 CHTA und halbiert sich alle 1.050.000 Blöcke. Bei Blockhöhe 5.349.138 betrug sie laut Meldung des Betreibers 312,5 CHTA (Umbrel-Beschreibung nannte noch 10.000). Die Anzeige im Dashboard liest den Wert aus der Blockvorlage und war nicht betroffen.
+- Erster Mainnet-Block (vom Betreiber gemeldet, siehe `docs/LIVE-CHECKS.md`).
+
 ## 0.1.1
 - Dashboard-Port von 8789 auf **8791** geändert (8789 und 8790 sind im Media-Store durch Jellyfin und Emby belegt).
 - Kommentar in `backend/app/main.py` korrigiert: Die Pi-Messung dort stammt aus einer anderen Solo-Pool-App.

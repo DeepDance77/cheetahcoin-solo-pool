@@ -6,7 +6,7 @@ sizelimit, weightlimit, curtime, bits, height, capabilities. NOCH NICHT an einer
 - Aufruf ohne `rules`: SegWit ist im Quellcode vorhanden, aber nicht aktiviert (Deployment mit nTimeout 0). Taucht ein
   `default_witness_commitment` oder die Regel `segwit` auf, baut der Pool KEINEN Block (Fehler "unsupported-segwit"), weil die
   Coinbase dann eine Witness-Verpflichtung braeuchte. Long-Poll ueber `longpollid`.
-- `coinbasevalue` = Subvention (10000 CHTA, halbiert alle 1.050.000 Bloecke) PLUS Gebuehren, in Satoshi (1 CHTA = 100.000.000).
+- `coinbasevalue` = Subvention (Start 10000 CHTA, halbiert alle 1.050.000 Bloecke; Hoehe 5.349.138: 312,5 CHTA) PLUS Gebuehren, in Satoshi (1 CHTA = 100.000.000).
   Die Coinbase hat keine Pflichtausgaben: der gesamte Betrag geht an die Auszahladresse.
 - `bits` und `curtime` gehoeren ZUSAMMEN: die geforderte Schwierigkeit haengt von der Blockzeit ab (randomSpike, src/pow.cpp).
   Der Pool nimmt beide unveraendert aus derselben Vorlage und verschiebt die Zeit nie.

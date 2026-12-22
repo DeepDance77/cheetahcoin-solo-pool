@@ -21,7 +21,7 @@ description: >-
 
   Notes:
     - The node needs to download and verify the whole Cheetahcoin blockchain first. This takes many hours up to days.
-    - Cheetahcoin is a small meme coin (SHA-256, 2-minute blocks, 10,000 CHTA per block). Addresses start with C. Use an address you control.
+    - Cheetahcoin is a small meme coin (SHA-256, 2-minute blocks, the block reward started at 10,000 CHTA and halves every 1,050,000 blocks). Addresses start with C. Use an address you control.
     - Cheetahcoin uses a special difficulty rule (randomSpike): the difficulty of a block depends on the block timestamp, and some blocks are practically unsolvable by design. Solo mining can therefore take much longer than the displayed network difficulty suggests.
     - The pool hands out work only after the node is synchronized and a payout address is set.
     - Open the dashboard through the device IP address so the dashboard shows the right miner address.
