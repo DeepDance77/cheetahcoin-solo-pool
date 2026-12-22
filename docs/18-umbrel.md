@@ -24,7 +24,7 @@ Ein Umbrel-Community-Store ist ein **eigenes GitHub-Repository**, dessen Wurzel 
 1. Images veröffentlichen (Phase 19: GitHub Actions bauen `ghcr.io/<DEIN-NAME>/cheetahcoin-solo-pool` und `…-node`, jeweils für amd64 und arm64).
 2. Store-Inhalt erzeugen:
    ```
-   python scripts/render_store.py --owner <DEIN-GITHUB-NAME> --version 0.1.0 --out ../deepdance-solo-pools-store
+   python scripts/render_store.py --owner <DEIN-GITHUB-NAME> --version 0.1.1 --out ../deepdance-solo-pools-store
    ```
    Das ersetzt die Platzhalter `__GITHUB_OWNER__`, `__VERSION__`, `__STORE_REPO__` (dein Name steht erst beim Veröffentlichen fest) und bricht bei jedem übrig gebliebenen Platzhalter ab.
 3. Den Ordner `ppc-solo-cheetahcoin` in das bestehende Store-Repository `deepdance-solo-pools-store` legen und dort `umbrel-app-store.yml` ersetzen. Den Ordner `ppc-solo-pool` nicht anfassen.

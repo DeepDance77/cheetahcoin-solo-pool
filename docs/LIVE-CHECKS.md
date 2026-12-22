@@ -1,6 +1,6 @@
 # Live-Prüfungen (nur mit echter Cheetahcoin-Node möglich)
 
-Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Diese App ist neu (0.1.0). Gegen eine echte Node geprüft ist bisher **nur, was unter „Gemessen im CI“ steht**; alles andere stammt aus dem Quellcode v2.5.0 (ShorelineCrypto/Cheetahcoin, MIT) und ist ungemessen.
+Die Mining-Funktion ist **nicht als produktionsreif freigegeben**. Diese App ist neu (0.1.1). Gegen eine echte Node geprüft ist bisher **nur, was unter „Gemessen im CI“ steht**; alles andere stammt aus dem Quellcode v2.5.0 (ShorelineCrypto/Cheetahcoin, MIT) und ist ungemessen.
 
 ## Gemessen im CI (GitHub Actions, 2026-12-21)
 - Die Node (v2.5.0, `Cheetahcoin Core Daemon version v2.5.0.0-randomSpike-P14x`) **baut und startet auf amd64 und arm64** (native GitHub-Runner, nicht der Raspberry Pi). Der Genesis-Hash stimmt mit dem Quellcode überein.

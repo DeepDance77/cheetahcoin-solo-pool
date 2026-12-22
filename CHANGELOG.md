@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.1
+- Dashboard-Port von 8789 auf **8791** geändert (8789 und 8790 sind im Media-Store durch Jellyfin und Emby belegt).
+- Kommentar in `backend/app/main.py` korrigiert: Die Pi-Messung dort stammt aus einer anderen Solo-Pool-App.
+
 ## 0.1.0
 Erste Version des Cheetahcoin Solo Pools (CHTA), abgeleitet vom Bitcoin Cash Solo Pool 0.1.3 (enthält dessen Node-Einstellungen über `node-tuning.env`, die Versionsanzeige und den Prune-Hinweis).
 - Node: **Cheetahcoin Core v2.5.0** (ShorelineCrypto/Cheetahcoin, MIT), **aus dem Quellcode gebaut** (fester Commit in `cheetahcoin-node/versions.env`, amd64 und arm64 nativ). Port P2P 8537, RPC 8536 (intern).
